@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenoPredict - Analytics Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Blurry Blobs for Depth -->
+    <div class="bg-blob-1"></div>
+    <div class="bg-blob-2"></div>
+
+    <nav class="navbar">
+        <div class="brand">GenoPredict Analytics</div>
+    </nav>
+
+    <main class="results-container">
+        <div class="dashboard-layout">
+            <!-- Left Side: Graphs -->
+            <div class="graphs-column">
+                <div class="chart-box">
+                    <h4>Tumor vs Normal Probability</h4>
+                    <div class="chart-container">
+                        <canvas id="probabilityChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h4>Genomic Features</h4>
+                    <div class="chart-container">
+                        <canvas id="featureChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Metrics -->
+            <div class="metrics-column">
+                <div class="card">
+                    <div class="illustration-3d shape-1"></div>
+                    <h3 id="prediction-text" style="color: var(--text-muted);">--</h3>
+                    <p>Tumor</p>
+                </div>
+                <div class="card">
+                    <div class="illustration-3d shape-2"></div>
+                    <h3 id="confidence-text" style="color: var(--text-muted);">--</h3>
+                    <p>Confidence</p>
+                </div>
+                <div class="card">
+                    <div class="illustration-3d shape-3"></div>
+                    <h3 id="mutation-text" style="color: var(--text-muted);">--</h3>
+                    <p>Total Mutations</p>
+                </div>
+                <div class="card">
+                    <div class="illustration-3d shape-4"></div>
+                    <h3 id="snp-text" style="color: var(--text-muted);">--</h3>
+                    <p>SNP Count</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="results.js"></script>
+</body>
+</html>

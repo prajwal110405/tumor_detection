@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenoPredict - Analytics Dashboard</title>
+    <!-- Modern typography per requirements -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Blurry Blobs for Depth -->
+    <div class="bg-blob-1"></div>
+    <div class="bg-blob-2"></div>
+
+    <nav class="navbar">
+        <div class="brand">GenoPredict Analytics</div>
+    </nav>
+
+    <main class="container index-container">
+        <!-- Left Sidebar / Upload Box -->
+        <aside class="upload-section glass-panel">
+            <h2 class="sidebar-heading">Data Source</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Upload a genomic VCF file to begin analysis.</p>
+            
+            <div class="file-drop-area" id="drop-area">
+                <div class="upload-icon">
+                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <h3 style="color: var(--text-main); margin-bottom: 0.5rem; font-weight: 600;">Select VCF File</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Drag & drop or <span style="color: var(--primary); font-weight: 600;">browse</span></p>
+                <input type="file" id="vcf-file" accept=".vcf" hidden>
+            </div>
+            
+            <div class="file-info" id="file-info" style="display: none;">
+                <span id="file-name" style="font-weight: 600; color: var(--primary);">sample.vcf</span>
+                <button class="btn-remove" id="btn-remove" aria-label="Remove file">✕</button>
+            </div>
+
+            <button class="btn-primary" id="btn-predict" disabled>
+                <span class="btn-text">Run Prediction Engine</span>
+                <div class="spinner" id="spinner" style="display: none;"></div>
+            </button>
+
+            <div class="error-box" id="error-box" style="display: none;"></div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
